@@ -1,0 +1,66 @@
+@task-management_HostAddress = http://localhost:5000
+
+### Get all tasks
+GET {{task-management_HostAddress}}/api/tasks
+Accept: application/json
+
+### Get all tasks with filters
+GET {{task-management_HostAddress}}/api/tasks?status=Pending&priority=High&search=important&sortBy=dueDate&sortDescending=true
+Accept: application/json
+
+### Get task by ID (sample task ID 1)
+GET {{task-management_HostAddress}}/api/tasks/1
+Accept: application/json
+
+### Create a new task
+POST {{task-management_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete project documentation 2",
+  "description": "test documentation for the Task Management API",
+  "priority": "High",
+  "dueDate": "2026-01-15T23:59:59Z"
+}
+
+### Create another task
+POST {{task-management_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Review pull requests",
+  "description": "Review and merge pending pull requests",
+  "priority": "Medium",
+  "dueDate": "2026-01-10T17:00:00Z"
+}
+
+### Create task with minimal data
+POST {{task-management_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Quick task"
+}
+
+### Create task with validation error (empty title)
+POST {{task-management_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "This should fail validation"
+}
+
+### Update task with ID 1
+PUT {{task-management_HostAddress}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Updated task title",
+  "status": "InProgress",
+  "priority": "High"
+}
+
+### Delete task with ID 3
+DELETE {{task-management_HostAddress}}/api/tasks/3
+
